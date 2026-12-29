@@ -27,7 +27,7 @@ The root module [Rb.lean](Rb.lean) imports two independent formalizations:
 
 ### 2. Constructive proof (`propext` only) — [Rb/ReciprocalBinomialConstructive.lean](Rb/ReciprocalBinomialConstructive.lean)
 - Eliminates `Classical.choice` (and `Quot.sound`), which are built into Mathlib's `∑'`, `ℝ`, Lean core's `Rat.add`, and several classical tactics/lemmas.
-- Defines exact positive-denominator fractions `Frac` (`num : ℤ`, `den : ℕ`, `0 < den`) with cross-multiplication equivalence `≈`, recursive partial sums `partialSum`, and the standard $\varepsilon$-$N$ definition of series convergence `HasSeriesSum` (equivalent to convergence in $\mathbb{R}$ since every term, partial sum, and limit is rational and $\mathbb{Q}$ is dense in $\mathbb{R}$).
+- Defines exact positive-denominator fractions `Frac` (`num : ℤ`, `den : ℕ`, `0 < den`) with cross-multiplication equivalence `≈`, recursive partial sums `partialSum`, and the standard $\varepsilon\text{-}N$ definition of series convergence `HasSeriesSum` (equivalent to convergence in $\mathbb{R}$ since every term, partial sum, and limit is rational and $\mathbb{Q}$ is dense in $\mathbb{R}$).
 - Gives explicit constructive moduli of convergence ($N_0 = (j + 2)\,\varepsilon.\mathrm{den} + 1$ for the inner sum and $N_0 = 2\,\varepsilon.\mathrm{den}$ for the outer sum) and proves both existence/evaluation (`outer_sum`) and constructive uniqueness of the limit (`outer_sum_unique`), replacing the classical `∑'` choice operator.
 - Depends only on: `[propext]`.
 
@@ -36,7 +36,7 @@ The root module [Rb.lean](Rb.lean) imports two independent formalizations:
 | Aspect | [Rb/ReciprocalBinomial.lean](Rb/ReciprocalBinomial.lean) | [Rb/ReciprocalBinomialConstructive.lean](Rb/ReciprocalBinomialConstructive.lean) |
 | --- | --- | --- |
 | Number system | Mathlib `ℝ` | Custom exact fractions `Frac` (`ℤ / ℕ⁺`) |
-| Infinite sum definition | Mathlib `HasSum` / `∑'` (`tsum`) | Explicit $\varepsilon$-$N$ `HasSeriesSum` + uniqueness |
+| Infinite sum definition | Mathlib `HasSum` / `∑'` (`tsum`) | Explicit $\varepsilon\text{-}N$ `HasSeriesSum` + uniqueness |
 | Partial sums | `Finset.sum` | Recursive `partialSum` |
 | Main theorem(s) | `outer_sum` | `ReciprocalBinomialConstructive.outer_sum`, `outer_sum_unique` |
 | Axiom dependencies | `propext`, `Classical.choice`, `Quot.sound` | **`propext` only** |
